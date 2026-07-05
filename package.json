@@ -1,0 +1,117 @@
+{
+  "name": "guiafin",
+  "version": "1.1.28",
+  "description": "Controlo inteligente de finanças pessoais",
+  "author": "GuiaFin",
+  "main": "main.js",
+  "scripts": {
+    "start": "node node_modules/electron/cli.js . --no-sandbox",
+    "build-prod": "node build-prod.js",
+    "build": "npm run build-prod && electron-builder --mac --dir",
+    "dist": "npm run build-prod && electron-builder --mac",
+    "dist-win": "npm run build-prod && electron-builder --win --publish always",
+    "dist-win-portable": "npm run build-prod && electron-builder --win portable --publish always",
+    "build-web": "node build-prod.js",
+    "cap-sync": "npm run build-web && npx cap sync ios",
+    "ios": "npm run cap-sync && npx cap open ios",
+    "restore-dev": "test -f index.dev.html && cp index.dev.html index.html && echo 'Restored dev source' || echo 'No backup found'"
+  },
+  "build": {
+    "appId": "com.scheng.guiafin",
+    "productName": "GuiaFin",
+    "asar": true,
+    "asarUnpack": [],
+    "files": [
+      "package.json",
+      "index.html",
+      "main.js",
+      "preload.js",
+      "chart.umd.js",
+      "flags/**",
+      "icon.*",
+      "node_modules/**",
+      "!node_modules/@capacitor/**",
+      "!node_modules/chart.js/src/**",
+      "!node_modules/html-minifier-terser/**",
+      "!node_modules/javascript-obfuscator/**"
+    ],
+    "mac": {
+      "category": "public.app-category.finance",
+      "icon": "icon.icns",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GuiaFin",
+      "artifactName": "GuiaFin-Setup-${version}.exe",
+      "uninstallDisplayName": "GuiaFin",
+      "installerLanguages": [
+        "pt_PT",
+        "en_US"
+      ],
+      "language": "1046",
+      "include": "build/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "GuiaFin-Portable-${version}.exe"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Wanderson-Scheng",
+      "repo": "Financas-pro-releases"
+    }
+  },
+  "devDependencies": {
+    "electron": "^42.4.1",
+    "electron-builder": "^26.15.3",
+    "html-minifier-terser": "^7.2.0",
+    "javascript-obfuscator": "^5.4.3",
+    "vite-plugin-electron-obfuscator": "^1.0.0"
+  },
+  "dependencies": {
+    "@capacitor/cli": "^8.4.1",
+    "@capacitor/core": "^8.4.1",
+    "@capacitor/ios": "^8.4.1",
+    "chart.js": "^4.5.1",
+    "electron-updater": "^6.8.9"
+  }
+}
