@@ -1,0 +1,10 @@
+node_modules
+dist/
+dist-src/
+_backups/
+www/
+licenses_generated/
+index.pretty.html
+.DS_Store
+**/.DS_Store
+.claude/

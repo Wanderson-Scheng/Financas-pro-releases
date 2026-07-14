@@ -1,0 +1,16 @@
+{
+  "appId": "com.scheng.guiafin",
+  "appName": "GuiaFin",
+  "webDir": "ios_app/www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "automatic"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}

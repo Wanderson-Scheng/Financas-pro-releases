@@ -1,6 +1,6 @@
 {
   "name": "guiafin",
-  "version": "1.1.28",
+  "version": "1.1.31",
   "description": "Controlo inteligente de finanças pessoais",
   "author": "GuiaFin",
   "main": "main.js",
@@ -9,6 +9,7 @@
     "build-prod": "node build-prod.js",
     "build": "npm run build-prod && electron-builder --mac --dir",
     "dist": "npm run build-prod && electron-builder --mac",
+    "dist-mas": "npm run build-prod && electron-builder --mac mas",
     "dist-win": "npm run build-prod && electron-builder --win --publish always",
     "dist-win-portable": "npm run build-prod && electron-builder --win portable --publish always",
     "build-web": "node build-prod.js",
@@ -50,6 +51,24 @@
         },
         {
           "target": "dir",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "mas": {
+      "category": "public.app-category.finance",
+      "icon": "icon.icns",
+      "identity": "Wanderson Scheng (VRZ8P78Z4W)",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mas.plist",
+      "entitlementsInherit": "build/entitlements.mas.inherit.plist",
+      "provisioningProfile": "build/GuiaFin_Mas.provisionprofile",
+      "target": [
+        {
+          "target": "mas",
           "arch": [
             "arm64"
           ]
@@ -108,9 +127,12 @@
     "vite-plugin-electron-obfuscator": "^1.0.0"
   },
   "dependencies": {
+    "@aparajita/capacitor-biometric-auth": "^10.0.0",
     "@capacitor/cli": "^8.4.1",
     "@capacitor/core": "^8.4.1",
+    "@capacitor/filesystem": "^8.1.2",
     "@capacitor/ios": "^8.4.1",
+    "@capacitor/share": "^8.0.1",
     "chart.js": "^4.5.1",
     "electron-updater": "^6.8.9"
   }
