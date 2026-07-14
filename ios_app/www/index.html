@@ -1415,6 +1415,18 @@ html.light-mode .cat-icon-cell.selected{background:rgba(16,185,129,.1);}
   .mobile-goal-bar-bg{height:8px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;margin-bottom:8px;}
   .mobile-goal-bar-fill{height:100%;background:linear-gradient(90deg,#ffd94a,#f59e0b);border-radius:4px;transition:.4s;}
   .mobile-goal-pct{font-size:14px;font-weight:700;color:#ffd94a;}
+  .goal-sources{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+  .goal-src-chip{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:700;color:#fff;}
+  .goal-src-chip span{color:#ffd94a;font-family:var(--mono);}
+  .goal-move-btns{display:flex;gap:8px;margin-top:8px;}
+  .goal-btn-out{border-color:rgba(252,165,165,.4)!important;background:rgba(220,38,38,.15)!important;color:#fca5a5!important;}
+  .goal-moves{margin-top:14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;}
+  .goal-moves-title{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.08em;margin-bottom:6px;}
+  .goal-move-item{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text);}
+  .goal-move-item:last-child{border-bottom:none;}
+  .goal-move-item .gm-amt{font-family:var(--mono);font-weight:700;margin-left:auto;}
+  .goal-move-item .gm-del{background:none;border:none;color:var(--red);font-size:16px;padding:2px 8px;opacity:.7;}
+  #mobileMetaPage>*{max-width:560px;margin-left:auto;margin-right:auto;}
   .mobile-goal-input-row{display:flex;gap:8px;margin-top:14px;}
   .mobile-goal-input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(245,197,24,.3);border-radius:8px;padding:10px 12px;color:#ffd94a;font-size:14px;font-family:var(--mono);}
   .mobile-goal-btn{padding:10px 16px;border-radius:8px;border:1px solid rgba(245,197,24,.4);background:rgba(245,197,24,.15);color:#ffd94a;font-size:13px;font-weight:700;cursor:pointer;}
@@ -1812,12 +1824,21 @@ html.light-mode .cat-icon-cell.selected{background:rgba(16,185,129,.1);}
     <div class="mobile-goal-target" id="mobileGoalTarget">meta: €0</div>
     <div class="mobile-goal-bar-bg"><div class="mobile-goal-bar-fill" id="mobileGoalFill" style="width:0%"></div></div>
     <div class="mobile-goal-pct" id="mobileGoalPct">0%</div>
+    <div class="goal-sources" id="goalSources"></div>
     <div class="mobile-goal-input-row">
-      <input class="mobile-goal-input" id="mobileGoalInput" type="number" placeholder="Valor poupado" step="50">
-      <button class="mobile-goal-btn" onclick="saveMobileGoal()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></button>
+      <input class="mobile-goal-input" id="goalMoveAmt" type="number" inputmode="decimal" placeholder="Valor €" step="10">
+      <select class="mobile-goal-input" id="goalMoveSrc" style="flex:0 0 46%"></select>
+    </div>
+    <div class="goal-move-btns">
+      <button class="mobile-goal-btn" style="flex:1" onclick="addGoalMove(1)">＋ Guardar</button>
+      <button class="mobile-goal-btn goal-btn-out" style="flex:1" onclick="addGoalMove(-1)">− Retirar</button>
     </div>
   </div>
-  <button class="profile-action-btn" onclick="openGoalEditor();closeMobileGoalPage()">
+  <div class="goal-moves" id="goalMovesWrap" style="display:none">
+    <div class="goal-moves-title">MOVIMENTOS</div>
+    <div id="goalMovesList"></div>
+  </div>
+  <button class="profile-action-btn" onclick="openGoalEditor()">
     <span class="btn-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5z"/></svg></span> Editar meta
   </button>
 </div>
@@ -2934,13 +2955,13 @@ html.light-mode .cat-icon-cell.selected{background:rgba(16,185,129,.1);}
   <h3 data-t="modal_goal">Editar Meta</h3>
   <div class="frow"><label data-t="lbl_goal_type">Tipo de meta</label>
     <select id="geType" onchange="updateGoalIcon()">
-      <option value="" data-t="goal_type_house">Casa</option>
-      <option value="" data-t="goal_type_car">Carro</option>
-      <option value="" data-t="goal_type_trip">Viagem</option>
-      <option value="" data-t="goal_type_land">Terreno</option>
-      <option value="" data-t="goal_type_moto">Mota</option>
-      <option value="" data-t="goal_type_tech">Tecnologia</option>
-      <option value="" data-t="goal_type_edu">Formação</option>
+      <option value="🏠" data-t="goal_type_house">Casa</option>
+      <option value="🚗" data-t="goal_type_car">Carro</option>
+      <option value="✈️" data-t="goal_type_trip">Viagem</option>
+      <option value="🏞️" data-t="goal_type_land">Terreno</option>
+      <option value="🏍️" data-t="goal_type_moto">Mota</option>
+      <option value="💻" data-t="goal_type_tech">Tecnologia</option>
+      <option value="🎓" data-t="goal_type_edu">Formação</option>
       <option value="⭐" data-t="goal_type_other">⭐ Outro</option>
     </select>
   </div>
@@ -4643,38 +4664,88 @@ function closeMobileGoalPage(){
   mobileTab('gastos');
 }
 
+// ── META: movimentos por fonte (contas bancárias + dinheiro) ──
+// A meta regista ONDE o dinheiro poupado está guardado; não mexe nos saldos
+// das contas (o dinheiro já lá está — isto é a alocação dele à meta).
+function goalData(){
+  const p=loadPorsche();
+  if(!Array.isArray(p.movements)){
+    // migra o formato antigo (valor único) para um movimento em Dinheiro
+    p.movements=(p.val>0)?[{id:uid(),amt:p.val,source:'cash',date:new Date().toISOString().split('T')[0]}]:[];
+  }
+  return p;
+}
+function goalTotal(p){return p.movements.reduce((s,m)=>s+(m.amt||0),0);}
+function persistGoal(p){p.val=goalTotal(p);localStorage.setItem(PORSCHE_KEY,JSON.stringify(p));}
+function goalSrcName(src){
+  if(!src||src==='cash')return '💵 Dinheiro';
+  const a=getAccountById(src);return a?a.name:'Conta';
+}
 function renderMobileGoal(){
   try{
-    const p=loadPorsche();
-    const pct=p.goal>0?Math.min(100,Math.round(p.val/p.goal*100)):0;
+    const p=goalData();
+    const total=goalTotal(p);
+    const pct=p.goal>0?Math.min(100,Math.round(total/p.goal*100)):0;
     const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
     set('mobileGoalIcon',p.icon||'⭐');
     set('mobileGoalName',p.title||T('goal_default')||'A minha meta');
-    set('mobileGoalAmt',fmt(p.val||0));
+    set('mobileGoalAmt',fmt(total));
     set('mobileGoalTarget',`meta: ${fmt(p.goal||0)}`);
     set('mobileGoalPct',`${pct}%`);
     const fill=document.getElementById('mobileGoalFill');
     if(fill)fill.style.width=pct+'%';
-    // prefill input with current value
-    const inp=document.getElementById('mobileGoalInput');
-    if(inp&&!inp.value)inp.placeholder=T('porsche_ph')||'Valor poupado';
+    // onde está guardado (subtotal por fonte)
+    const bySrc={};
+    for(const m of p.movements){const k=m.source||'cash';bySrc[k]=(bySrc[k]||0)+(m.amt||0);}
+    const gs=document.getElementById('goalSources');
+    if(gs)gs.innerHTML=Object.entries(bySrc).filter(([,v])=>Math.abs(v)>0.004)
+      .map(([s,v])=>`<div class="goal-src-chip">${h(goalSrcName(s))} <span>${fmt(v)}</span></div>`).join('');
+    // seletor de fonte (contas atuais + dinheiro)
+    const sel=document.getElementById('goalMoveSrc');
+    if(sel){
+      const prev=sel.value;
+      sel.innerHTML='<option value="cash">💵 Dinheiro</option>'+getAccountsList().map(a=>`<option value="${a.id}">${h(a.name)}</option>`).join('');
+      if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+    }
+    // lista de movimentos (mais recentes primeiro)
+    const wrap=document.getElementById('goalMovesWrap');
+    const list=document.getElementById('goalMovesList');
+    if(wrap&&list){
+      if(!p.movements.length)wrap.style.display='none';
+      else{
+        wrap.style.display='block';
+        list.innerHTML=p.movements.slice().reverse().map(m=>{
+          const pos=(m.amt||0)>=0;
+          return`<div class="goal-move-item">${pos?'↑':'↓'} ${h(goalSrcName(m.source))} · ${m.date||''}<span class="gm-amt" style="color:${pos?'#34d399':'#fca5a5'}">${pos?'+':'−'}${fmt(Math.abs(m.amt||0))}</span><button class="gm-del" onclick="delGoalMove('${m.id}')">&times;</button></div>`;
+        }).join('');
+      }
+    }
+    // widget lateral (vista desktop do mesmo ficheiro)
+    const ds=document.getElementById('porscheSaved');if(ds)ds.textContent=fmt(total);
+    const df=document.getElementById('porscheFill');if(df)df.style.width=pct+'%';
   }catch(e){console.error('renderMobileGoal',e);}
 }
-
-function saveMobileGoal(){
-  const inp=document.getElementById('mobileGoalInput');
+function addGoalMove(sign){
+  const inp=document.getElementById('goalMoveAmt');
   const v=parseFloat(inp.value);
   if(isNaN(v)||v<=0){showToast('Indica um valor');return;}
-  const p=loadPorsche();
-  p.val=(p.val||0)+v;
-  localStorage.setItem(PORSCHE_KEY,JSON.stringify(p));
+  const p=goalData();
+  const src=document.getElementById('goalMoveSrc').value||'cash';
+  if(sign<0){
+    const saldoFonte=p.movements.filter(m=>(m.source||'cash')===src).reduce((s,m)=>s+(m.amt||0),0);
+    if(v>saldoFonte+0.004){showToast(`Só tens ${fmt(saldoFonte)} em ${goalSrcName(src)}`);return;}
+  }
+  p.movements.push({id:uid(),amt:sign*v,source:src,date:new Date().toISOString().split('T')[0]});
+  persistGoal(p);
   inp.value='';
   renderMobileGoal();
-  // sync desktop widget
-  const ds=document.getElementById('porscheSaved');if(ds)ds.textContent=fmt(p.val);
-  const df=document.getElementById('porscheFill');
-  if(df)df.style.width=(p.goal>0?Math.min(100,Math.round(p.val/p.goal*100)):0)+'%';
-  showToast('Guardado ');
+  showToast(sign>0?'Guardado ✓':'Retirado ✓');
+}
+function delGoalMove(id){
+  const p=goalData();
+  p.movements=p.movements.filter(m=>m.id!==id);
+  persistGoal(p);
+  renderMobileGoal();
 }
 
 function showMobileSalario(){
@@ -6985,9 +7056,14 @@ function loadPorsche(){
 function savePorsche(){
   const val=parseFloat(document.getElementById('porscheValInput').value);
   if(isNaN(val))return;
-  const p=loadPorsche();p.val=val;
-  localStorage.setItem(PORSCHE_KEY,JSON.stringify(p));
-  renderPorsche();showToast(T('toast_goal_updated'));
+  // acerto direto no widget lateral vira um movimento em Dinheiro (mantém o histórico coerente)
+  const p=goalData();
+  const diff=val-goalTotal(p);
+  if(Math.abs(diff)>0.004)p.movements.push({id:uid(),amt:diff,source:'cash',date:new Date().toISOString().split('T')[0]});
+  persistGoal(p);
+  renderPorsche();
+  if(typeof renderMobileGoal==='function')renderMobileGoal();
+  showToast(T('toast_goal_updated'));
 }
 function renderPorsche(){
   const p=loadPorsche();
@@ -7022,7 +7098,9 @@ function saveGoalEditor(){
   const p=loadPorsche();
   p.title=title;p.icon=icon;p.goal=goal;
   localStorage.setItem(PORSCHE_KEY,JSON.stringify(p));
-  closeGoalEditor();renderPorsche();showToast(T('toast_goal_updated'));
+  closeGoalEditor();renderPorsche();
+  if(typeof renderMobileGoal==='function')renderMobileGoal();
+  showToast(T('toast_goal_updated'));
 }
 
 // ── ONBOARDING ────────────────────────────────────────────────
