@@ -847,6 +847,7 @@ const FIXED_KEY='fp_fixed_v1';
 function getFixedTemplates(){try{return JSON.parse(localStorage.getItem(FIXED_KEY))||[];}catch{return[];}}
 function saveFixedTemplates(arr){localStorage.setItem(FIXED_KEY,JSON.stringify(arr));}
 function upsertFixedTemplate(e){
+  if(e.installmentId)return; // parcelas nunca entram nos templates (geram cópias-fantasma)
   const arr=getFixedTemplates();
   const existing=arr.find(x=>x.id===e.id);
   // startMonth: preserve original if editing; set curMonth if new
@@ -858,6 +859,7 @@ function upsertFixedTemplate(e){
 }
 function removeFixedTemplate(id){saveFixedTemplates(getFixedTemplates().filter(t=>t.id!==id));}
 function propagateFixedEntry(entry,fromMonth){
+  if(entry.installmentId)return; // parcelas têm agenda própria (syncInstallmentEntries)
   // Only propagate forward from the month it was created — never touch past months
   for(let m=fromMonth+1;m<12;m++){
     if(!data[m])initMonthTemplate(data,m);
@@ -944,9 +946,27 @@ function validateAndRepairData(){
     data[m].futureDebts=data[m].futureDebts.filter(f=>f&&f.id);
   }
   // Remove installment entries that leaked into fixed templates (bug fix)
-  const ftBefore=getFixedTemplates();
-  const ftClean=ftBefore.filter(t=>!t.installmentId);
-  if(ftClean.length!==ftBefore.length){saveFixedTemplates(ftClean);repaired=true;}
+  // Templates-fantasma: versões antigas deixaram parcelas vazar para os templates de
+  // gastos fixos (sem installmentId), que re-injetavam cópias das prestações em todos
+  // os meses a cada arranque. Purga os templates e as cópias já injetadas.
+  {
+    const instEntryIds=new Set();
+    for(let m=0;m<12;m++)for(const e of(data[m]?.entries||[]))if(e.installmentId)instEntryIds.add(e.id);
+    const _parcRe=/\(\d+\/\d+\)\s*$/;
+    const ftAll=getFixedTemplates();
+    const ftKeep=ftAll.filter(t=>!t.installmentId&&!instEntryIds.has(t.id)&&!_parcRe.test(t.desc||''));
+    if(ftKeep.length!==ftAll.length){saveFixedTemplates(ftKeep);repaired=true;}
+    for(let m=0;m<12;m++){
+      if(!data[m]||!data[m].entries)continue;
+      const f=data[m].entries.filter(e=>{
+        if(e.installmentId)return true;
+        if(instEntryIds.has(e.id))return false;                      // cópia com o id de uma parcela doutro mês
+        if(e.startMonth!=null&&_parcRe.test(e.desc||''))return false; // cópia de template com cara de parcela
+        return true;
+      });
+      if(f.length!==data[m].entries.length){data[m].entries=f;repaired=true;}
+    }
+  }
   // Remove duplicate entries injected by the fixed-template system for installment entries
   for(let m=0;m<12;m++){
     if(!data[m]||!data[m].entries)continue;
