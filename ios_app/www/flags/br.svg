@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 630">
+  <rect width="900" height="630" fill="#009C3B"/>
+  <polygon points="450,60 840,315 450,570 60,315" fill="#FFDF00"/>
+  <circle cx="450" cy="315" r="180" fill="#002776"/>
+  <rect x="270" y="283" width="360" height="64" fill="#fff"/>
+  <text x="450" y="330" font-size="52" font-family="Arial" font-weight="bold" fill="#009C3B" text-anchor="middle">BRASIL</text>
+</svg>
