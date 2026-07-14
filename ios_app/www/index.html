@@ -1589,6 +1589,9 @@ html.light-mode .cat-icon-cell.selected{background:rgba(16,185,129,.1);}
     <button class="profile-action-btn" onclick="closeProfileModal();document.getElementById('fileIn').click()">
       <span class="btn-icon">↓</span> <span data-t="prof_import">Importar dados</span>
     </button>
+    <button class="profile-action-btn" onclick="restoreVersionBackup()">
+      <span class="btn-icon">⟲</span> <span>Restaurar backup interno</span>
+    </button>
 
     <button class="profile-modal-close" onclick="closeProfileModal()" data-t="prof_close">Fechar</button>
   </div>
@@ -2096,7 +2099,7 @@ html.light-mode .cat-icon-cell.selected{background:rgba(16,185,129,.1);}
     </div>
 
     <!-- Fixed expenses -->
-    <div class="card" id="fixedCard">
+    <div class="card collapsed" id="fixedCard">
       <div class="card-header section-toggle" onclick="toggleSection('fixed')">
         <div class="card-title"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;opacity:.7"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg><span data-t="sec_fixed">Gastos Fixos</span> <span class="card-badge" id="fixedBadge">0</span></div>
         <div class="card-actions">
@@ -2122,7 +2125,7 @@ html.light-mode .cat-icon-cell.selected{background:rgba(16,185,129,.1);}
     </div>
 
     <!-- Variable expenses -->
-    <div class="card" id="varCard">
+    <div class="card collapsed" id="varCard">
       <div class="card-header section-toggle" onclick="toggleSection('var')">
         <div class="card-title"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;opacity:.7"><path d="M21 8l-9 5L3 8l9-5z"/><path d="M3 8v8l9 5V13"/><path d="M21 8v8l-9 5V13"/></svg><span data-t="sec_variable">Gastos Variáveis</span> <span class="card-badge" id="varBadge">0</span></div>
         <div class="card-actions">
@@ -2994,6 +2997,40 @@ const YEAR_KEY='fp_curYear';
 let curYear=parseInt(localStorage.getItem(YEAR_KEY)||new Date().getFullYear());
 function dataKey(y){return'fp_fin_'+y+'_v18';}
 let KEY=dataKey(curYear);
+
+// ── BACKUP AUTOMÁTICO DE VERSÃO ───────────────────────────────
+// No primeiro arranque de cada versão nova, guarda uma cópia integral dos dados
+// ANTES de qualquer reparação/migração correr. Mantém as 2 últimas versões.
+const APP_VERSION='1.2.1';
+(function versionBackup(){
+  try{
+    const prev=localStorage.getItem('fp_app_version');
+    if(prev===APP_VERSION)return;
+    const snap={};
+    for(let i=0;i<localStorage.length;i++){
+      const k=localStorage.key(i);
+      if(k.startsWith('fp_backup_')||k==='fp_app_version')continue;
+      snap[k]=localStorage.getItem(k);
+    }
+    localStorage.setItem('fp_backup_'+new Date().toISOString(),JSON.stringify({fromVersion:prev||'?',toVersion:APP_VERSION,snap}));
+    const baks=Object.keys(localStorage).filter(k=>k.startsWith('fp_backup_')).sort();
+    while(baks.length>2)localStorage.removeItem(baks.shift());
+    localStorage.setItem('fp_app_version',APP_VERSION);
+  }catch(e){console.error('version backup error:',e);}
+})();
+function restoreVersionBackup(){
+  const baks=Object.keys(localStorage).filter(k=>k.startsWith('fp_backup_')).sort();
+  if(!baks.length){showToast('Sem backup interno disponível');return;}
+  const b=JSON.parse(localStorage.getItem(baks[baks.length-1]));
+  const when=baks[baks.length-1].replace('fp_backup_','').slice(0,16).replace('T',' ');
+  if(!confirm(`Restaurar os dados de ${when} (antes da versão ${b.toVersion})? Os dados atuais serão substituídos.`))return;
+  const keep={};
+  for(const k of Object.keys(localStorage))if(k.startsWith('fp_backup_')||k==='fp_app_version'||k==='guiafin_pin'||k==='fp_user_pin')keep[k]=localStorage.getItem(k);
+  localStorage.clear();
+  for(const[k,v]of Object.entries(b.snap))localStorage.setItem(k,v);
+  for(const[k,v]of Object.entries(keep))localStorage.setItem(k,v);
+  location.reload();
+}
 const CONFIG_KEY='fp_config_v17';
 
 function _sf(n,s){
