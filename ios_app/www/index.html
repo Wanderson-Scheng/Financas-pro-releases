@@ -1772,7 +1772,6 @@ html.light-mode .cat-icon-cell.selected{background:rgba(16,185,129,.1);}
     </div>
 
     <div class="drawer-sep"></div>
-    <div class="drawer-row" onclick="openCatManager()"><span>▦ <span data-t="cat_mgr_title">Gerir categorias</span></span></div>
     <div class="drawer-row" onclick="exportData();closeMobileSheets()"><span>↑ <span data-t="mais_export">Exportar</span></span></div>
     <div class="drawer-row" onclick="closeMobileSheets();document.getElementById('fileIn').click()"><span>↓ <span data-t="mais_import">Importar</span></span></div>
     <div class="drawer-row" style="cursor:default">
@@ -7491,7 +7490,9 @@ function confirmPayParcela(){
 
 // ── INIT ──────────────────────────────────────────────────────
 try{validateAndRepairData();}catch(e){console.error('Repair error:',e);}
-try{installments.forEach(p=>syncInstallmentEntries(p));}catch(e){console.error('Installment sync error:',e);}
+// Nota: syncInstallmentEntries NÃO corre no arranque — só em ações explícitas do
+// utilizador (pagar/editar/apagar parcelamento). No arranque recriava parcelas
+// apagadas à mão e repunha valores editados, alterando os gastos reais.
 try{applyLang();}catch(e){console.error('applyLang error:',e);}
 try{rebuildCatSelects();}catch(e){console.error('rebuildCatSelects error:',e);}
 try{renderAll();}catch(e){console.error('renderAll error:',e);}
