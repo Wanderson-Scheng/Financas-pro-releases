@@ -2765,6 +2765,23 @@ function saveEntry(){
         removeFixedFromAllMonths(editingEntryId);
         entries.push({...upd,isFixed:false});
       }
+      // Alterações numa prestação propagam ao parcelamento e a todos os meses/abas
+      if(upd.installmentId){
+        const p=installments.find(x=>x.id===upd.installmentId);
+        if(p){
+          const baseDesc=desc.replace(/\s*\(\d+\/\d+\)\s*$/,'').trim();
+          if(baseDesc)p.desc=baseDesc;
+          p.cat=cat;p.isFixed=isFixed;p.paidViaCard=paidViaCard;
+          if(paid==='yes'&&upd.installmentPaymentId){
+            const pay=p.payments.find(x=>x.id===upd.installmentPaymentId);
+            if(pay)pay.amt=amt; // valor real pago corrigido
+          }else if(paid!=='yes'){
+            p.baseAmt=amt; // novo valor base para as parcelas por pagar
+          }
+          saveInstallments();
+          syncInstallmentEntries(p);
+        }
+      }
     }
   }else{
     const entry={id:uid(),desc,cat,amt,previsto,paid,isFixed,paidViaCard,accountId};if(dia)entry.dia=dia;
@@ -2796,15 +2813,17 @@ function deleteEntry(id){
   }else{
     data[curMonth].entries=(data[curMonth].entries||[]).filter(e=>e.id!==id);
   }
-  // Sync with linked parcelamento: remove payment if paid, or do nothing if unpaid
+  // Conversa com o parcelamento ligado
   if(entry&&entry.installmentId){
     const p=installments.find(x=>x.id===entry.installmentId);
     if(p){
-      if(entry.installmentPaymentId){
-        p.payments=p.payments.filter(x=>x.id!==entry.installmentPaymentId);
-      }else if(entry.paid==='yes'&&entry.installmentNum){
-        p.payments.splice(entry.installmentNum-1,1);
+      if(entry.paid==='yes'){
+        // apagar uma parcela paga remove também o pagamento registado
+        if(entry.installmentPaymentId)p.payments=p.payments.filter(x=>x.id!==entry.installmentPaymentId);
+        else if(entry.installmentNum)p.payments.splice(entry.installmentNum-1,1);
       }
+      // apagar qualquer parcela encurta o parcelamento e renumera as restantes
+      shrinkInstallmentAfterDelete(p);
       saveInstallments();
     }
   }
@@ -3953,6 +3972,31 @@ function syncInstallmentEntries(p){
   }
   // parcelas além do total atual desaparecem (só as não pagas, para não mexer no histórico)
   for(const f of found)if(f.e.installmentNum>p.totalParcelas&&f.e.paid!=='yes')dropLoc(f);
+  for(const[y,d]of Object.entries(byYear))_saveYearData(parseInt(y),d);
+}
+// Quando uma parcela pendente é apagada nos gastos: o parcelamento encurta,
+// as restantes renumeram por ordem cronológica e as descrições atualizam em
+// todos os meses — sem recriar nada.
+function shrinkInstallmentAfterDelete(p){
+  const byYear={};
+  const getY=y=>{if(byYear[y]===undefined)byYear[y]=_getYearData(y);return byYear[y];};
+  const years=new Set([curYear-1,curYear,curYear+1]);
+  const sy=p.startYear!=null?p.startYear:curYear;
+  const sm=p.startMonth!=null?p.startMonth:0;
+  for(let i=0;i<p.totalParcelas+1;i++)years.add(_instDate(sy,sm,i).year);
+  for(const x of p.payments)if(x.date)years.add(parseInt(x.date.split('-')[0]));
+  const found=[];
+  for(const y of years){
+    const d=getY(y);
+    for(let m=0;m<12;m++)for(const e of(d[m]?.entries||[]))
+      if(e.installmentId===p.id)found.push({y,m,e});
+  }
+  found.sort((a,b)=>(a.y*12+a.m)-(b.y*12+b.m)||(a.e.installmentNum||0)-(b.e.installmentNum||0));
+  p.totalParcelas=Math.max(found.length,p.payments.length,1);
+  found.forEach((f,i)=>{
+    f.e.installmentNum=i+1;
+    f.e.desc=`${p.desc} (${i+1}/${p.totalParcelas})`;
+  });
   for(const[y,d]of Object.entries(byYear))_saveYearData(parseInt(y),d);
 }
 
