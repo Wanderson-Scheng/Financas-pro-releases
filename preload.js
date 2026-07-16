@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
-let _version = '1.1.31';
+let _version = '1.1.32';
 try { _version = require('./package.json').version; } catch (_) {}
 
 const _isMAS = process.mas === true;

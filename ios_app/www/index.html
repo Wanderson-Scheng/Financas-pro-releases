@@ -1810,7 +1810,7 @@ html.light-mode .cat-icon-cell.selected{background:rgba(16,185,129,.1);}
     </div>
     <div style="text-align:center;padding:14px 18px 18px;font-size:11px;color:var(--muted2)">
       Developed by <span style="color:var(--teal);font-weight:600">Wanderson Scheng</span> · <a href="#" onclick="event.preventDefault();closeMobileSheets();openAboutModal()" style="color:var(--muted);text-decoration:underline">Sobre</a> · <a href="#" onclick="event.preventDefault();closeMobileSheets();openPrivacyModal()" style="color:var(--muted);text-decoration:underline">Privacy</a>
-      <div style="margin-top:6px;font-size:10px;color:var(--muted2);opacity:.6">v1.2.1</div>
+      <div style="margin-top:6px;font-size:10px;color:var(--muted2);opacity:.6">v1.2.2</div>
     </div>
   </div>
 </div>
@@ -2624,7 +2624,6 @@ html.light-mode .cat-icon-cell.selected{background:rgba(16,185,129,.1);}
   </div>
   <div class="frow-grid">
     <div class="frow"><label data-t="lbl_real_val">Valor Real</label><input type="number" id="fAmt" step="0.01" min="0" placeholder="0,00"/></div>
-    <div class="frow"><label data-t="lbl_est_val">Valor Previsto</label><input type="number" id="fPrevisto" step="0.01" min="0" placeholder="0,00"/></div>
   </div>
   <div class="frow"><label data-t="col_status">Estado</label>
     <select id="fPaid">
@@ -3021,7 +3020,7 @@ let KEY=dataKey(curYear);
 // ── BACKUP AUTOMÁTICO DE VERSÃO ───────────────────────────────
 // No primeiro arranque de cada versão nova, guarda uma cópia integral dos dados
 // ANTES de qualquer reparação/migração correr. Mantém as 2 últimas versões.
-const APP_VERSION='1.2.1';
+const APP_VERSION='1.2.2';
 (function versionBackup(){
   try{
     const prev=localStorage.getItem('fp_app_version');
@@ -3149,7 +3148,9 @@ function catLabel(cat){const cc=getCustomCats().find(c=>c.id===cat);if(cc)return
 function getCatMeta(cat){
   const cc=getCustomCats().find(c=>c.id===cat);
   if(cc)return{icon:cc.icon?_sf(cc.icon,14):(cc.emoji||'📌'),cls:'cat-custom',label:cc.name};
-  const m=CAT_META[cat]||{};return{...m,label:catLabel(cat)};
+  const m=CAT_META[cat];
+  if(m)return{...m,label:catLabel(cat)};
+  return{icon:_sf('star',14),cls:'cat-custom',label:catLabel(cat)};
 }
 // Injeta as categorias personalizadas nos selects nativos (fCat e pdCat)
 function rebuildCatSelects(){
@@ -3929,7 +3930,7 @@ function initMonthTemplate(d,m){
   if(templates.length){
     const ids=new Set(d[m].entries.map(e=>e.id));
     templates.forEach(t=>{
-      const start=t.startMonth!=null?t.startMonth:0;
+      const start=(t.startYear!=null&&curYear>t.startYear)?0:(t.startMonth!=null?t.startMonth:0);
       if(m>=start&&!ids.has(t.id))d[m].entries.push({...t,paid:'no'});
     });
   }
@@ -3968,7 +3969,7 @@ function upsertFixedTemplate(e){
   const existing=arr.find(x=>x.id===e.id);
   // startMonth: preserve original if editing; set curMonth if new
   const startMonth=existing!=null?existing.startMonth:curMonth;
-  const t={id:e.id,desc:e.desc,cat:e.cat,amt:e.amt,previsto:e.previsto||e.amt,paidViaCard:e.paidViaCard||false,isFixed:true,startMonth};
+  const t={id:e.id,desc:e.desc,cat:e.cat,amt:e.amt,previsto:e.previsto||e.amt,paidViaCard:e.paidViaCard||false,isFixed:true,startMonth,startYear:existing!=null&&existing.startYear!=null?existing.startYear:curYear};
   const idx=arr.findIndex(x=>x.id===e.id);
   if(idx>=0)arr[idx]=t;else arr.push(t);
   saveFixedTemplates(arr);
@@ -6121,7 +6122,7 @@ function openModal(prefill,defaultCat){
   document.getElementById('fDesc').value=prefill?prefill.desc:'';
   document.getElementById('fCat').value=prefill?prefill.cat:(defaultCat||'extra');
   document.getElementById('fAmt').value=prefill?(prefill.amt!=null?prefill.amt:''):'';
-  document.getElementById('fPrevisto').value=prefill?(prefill.previsto!=null?prefill.previsto:''):'';
+
   document.getElementById('fPaid').value=prefill?prefill.paid:'no';
   document.getElementById('fIsFixed').value=prefill?(prefill.isFixed?'true':'false'):'false';
   document.getElementById('fPaidViaCard').value=prefill&&prefill.paidViaCard?'yes':'no';
@@ -6145,7 +6146,7 @@ function saveEntry(){
   const desc=document.getElementById('fDesc').value.trim();
   const cat=document.getElementById('fCat').value;
   const amt=parseFloat(document.getElementById('fAmt').value)||0;
-  const previsto=parseFloat(document.getElementById('fPrevisto').value)||amt;
+  const previsto=amt;
   const paid=document.getElementById('fPaid').value;
   const isFixed=document.getElementById('fIsFixed').value==='true';
   const paidViaCard=cat!=='income'&&document.getElementById('fPaidViaCard').value==='yes';
@@ -6188,7 +6189,7 @@ function saveEntry(){
       } else if(wasFixed&&!upd.installmentId){
         removeFixedTemplate(editingEntryId);
         removeFixedFromAllMonths(editingEntryId);
-        entries.push({...upd,isFixed:false});
+        data[curMonth].entries.push({...upd,isFixed:false});
       }
       // Alterações numa prestação propagam ao parcelamento e a todos os meses/abas
       if(upd.installmentId){
@@ -6891,6 +6892,10 @@ function saveQuickEntry(){
     const finalDesc=desc||(srcLabels[qReceitaSrc]||T('srcLabels_outro'));
     const entry={id:uid(),desc:finalDesc,cat:'income',amt,previsto:amt,paid,isFixed:false,receitaSrc:qReceitaSrc};
     if(dia)entry.dia=dia;
+    if(paid==='yes'&&getAccountsList().length>0){
+      const acc=getDefaultAccount();
+      if(acc)acc.balance=(acc.balance||0)+amt;
+    }
     data[curMonth].entries.push(entry);
     save();closeQuickAdd();renderAll();
     showToast(T('toast_income_saved'));
@@ -6999,6 +7004,7 @@ function renderMobileReceitas(entries){
       +'</div>'
       +'<div class="mobile-receita-right">'
       +'<div class="mobile-receita-amt '+(isPaid?'received':'awaiting')+'">'+fmt(e.amt)+'</div>'
+      +'<button class="mobile-receita-btn" onclick="editReceitaAmt(\''+e.id+'\')">'+_sf('pencil',12)+'</button>'
       +'<button class="mobile-receita-btn" onclick="toggleReceitaPaid(\''+e.id+'\')">'+(isPaid?'↩':'Recebi')+'</button>'
       +'</div>'
       +'</div>';
@@ -7017,6 +7023,21 @@ function renderMobileReceitas(entries){
 function deleteReceitaEntry(id){
   data[curMonth].entries=data[curMonth].entries.filter(e=>e.id!==id);
   save();renderAll();showToast(T('toast_removed'));
+}
+function editReceitaAmt(id){
+  const e=(data[curMonth].entries||[]).find(x=>x.id===id);
+  if(!e)return;
+  const input=prompt(T('lbl_real_val')||'Valor',e.amt);
+  if(input===null)return;
+  const newAmt=parseFloat(input.replace(',','.'))||0;
+  if(newAmt<=0)return;
+  const oldAmt=e.amt||0;
+  if(e.paid==='yes'&&getAccountsList().length>0){
+    const acc=getDefaultAccount();
+    if(acc)acc.balance=(acc.balance||0)+(newAmt-oldAmt);
+  }
+  e.amt=newAmt;e.previsto=newAmt;
+  save();renderAll();
 }
 function toggleReceitaPaid(id){
   const e=(data[curMonth].entries||[]).find(x=>x.id===id);
