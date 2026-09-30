@@ -1,0 +1,49 @@
+AGORA GRATUITO
+
+O GuiaFin passa a ser gratuito. Sem anúncios, sem subscrição, sem compras dentro
+da app e sem nada bloquead tudo o que a app faz, faz para toda a gente.
+
+A quem o comprou quando era pago: obrigado. Foram vocês que pagaram esta versão,
+e continuam a ter tudo, para sempre.
+
+PRESTAÇÕES — uma aba só para elas
+
+Compraste o telemóvel em 12 vezes e o sofá em 10? Cada compra parcelada passa a
+ter a sua ficha: quantas prestações já pagaste, quanto falta, quando acaba.
+Marcas uma como paga e o saldo da conta acerta-se sozinho. Podes mudar o valor
+de uma prestação sem mexer nas outras, e liquidar um plano antes do tempo — as
+pagas ficam no histórico, as que faltam deixam de contar.
+
+Se já usavas parcelamentos, passam para o modelo novo automaticamente, com os
+pagamentos todos preservados.
+
+SAÚDE FINANCEIRA
+
+Uma pontuação de 0 a 100 que resume o mês numa olhadela, com a comparação ao mês
+anterior e as razões por trás do número. Foi refeita: antes saturava cedo e nunca
+chegava a zero, mesmo com os gastos muito acima do que entrava. Agora usa a gama
+toda.
+
+MENOS TOQUES PARA ANOTAR
+
+Um gasto novo já nasce com a data de hoje. Anotas o café e gravas, sem passar
+pelo seletor de dia. Se estiveres a olhar para outro mês, o campo fica vazio,
+porque aí não há nenhum "hoje" para adivinhar.
+
+CONTAS MAIS CERTAS
+
+• A dívida do cartão de crédito deixa de desaparecer na passagem de ano
+• O "Total disponível" já não mistura moedas nem soma dívida de cartão
+• Apagar ou editar um lançamento em moeda estrangeira devolve o dinheiro à conta
+  certa, e nunca a um cartão de crédito
+• Devoluções de empréstimos recebidas noutro ano voltam a aparecer
+• O salário deixa de se mexer sozinho quando mudas de mês
+• A saúde financeira deixa de ficar presa nos valores do mês seguinte
+
+NESTA ATUALIZAÇÃO
+
+A descrição da app dizia que os dados ficavam 100% no dispositivo. Desde que
+existe sincronização iCloud isso deixou de ser exato, e numa app de finanças não
+há frase que se possa deixar por corrigir. Fica dito como é: não temos
+servidores, nada nos é enviado, e se ligares a sincronização a cópia fica na tua
+conta iCloud — a tua, não a nossa.
