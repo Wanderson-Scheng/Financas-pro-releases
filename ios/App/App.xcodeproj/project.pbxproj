@@ -12,6 +12,12 @@
 		2A3212BE3004174A00486A3D /* GuiaFinWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2A3212AA3004174900486A3D /* GuiaFinWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2A3212CB300419CD00486A3D /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3212C9300419CD00486A3D /* SharedData.swift */; };
 		2A3212CC300419CD00486A3D /* WidgetBridgePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3212CA300419CD00486A3D /* WidgetBridgePlugin.swift */; };
+		2A3212CC300419CD00486B01 /* ICloudKVPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3212CA300419CD00486B02 /* ICloudKVPlugin.swift */; };
+		2A3212CC300419CD00486C01 /* RequestReviewPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3212CA300419CD00486C02 /* RequestReviewPlugin.swift */; };
+		2A3212D07FCF404D25CD4C03 /* RequestReviewPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 2A3212D17FCF404D25CD4C04 /* RequestReviewPlugin.m */; };
+		2A3212CC300419CD00486C11 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3212CA300419CD00486C12 /* MainViewController.swift */; };
+		2A3212DD300419CD00486C21 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A3212DE300419CD00486C22 /* SceneDelegate.swift */; };
+		2A3212D07FCF404D25CD4B03 /* ICloudKVPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 2A3212D17FCF404D25CD4B04 /* ICloudKVPlugin.m */; };
 		2A3212D07FCF404D25CD4688 /* WidgetBridgePlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 2A3212D17FCF404D25CD4688 /* WidgetBridgePlugin.m */; };
 		2A3212E0A1B2C3D400PRIV01 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2A3212E1A1B2C3D400PRIV01 /* PrivacyInfo.xcprivacy */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
@@ -57,6 +63,12 @@
 		2A3212C9300419CD00486A3D /* SharedData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedData.swift; sourceTree = "<group>"; };
 		2A3212CA300419CD00486A3D /* WidgetBridgePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBridgePlugin.swift; sourceTree = "<group>"; };
 		2A3212D17FCF404D25CD4688 /* WidgetBridgePlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WidgetBridgePlugin.m; sourceTree = "<group>"; };
+		2A3212CA300419CD00486B02 /* ICloudKVPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICloudKVPlugin.swift; sourceTree = "<group>"; };
+		2A3212CA300419CD00486C12 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		2A3212DE300419CD00486C22 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		2A3212D17FCF404D25CD4B04 /* ICloudKVPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ICloudKVPlugin.m; sourceTree = "<group>"; };
+		2A3212CA300419CD00486C02 /* RequestReviewPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestReviewPlugin.swift; sourceTree = "<group>"; };
+		2A3212D17FCF404D25CD4C04 /* RequestReviewPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RequestReviewPlugin.m; sourceTree = "<group>"; };
 		2A3212E1A1B2C3D400PRIV01 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
@@ -131,6 +143,12 @@
 				2A3212C9300419CD00486A3D /* SharedData.swift */,
 				2A3212CA300419CD00486A3D /* WidgetBridgePlugin.swift */,
 				2A3212D17FCF404D25CD4688 /* WidgetBridgePlugin.m */,
+				2A3212CA300419CD00486B02 /* ICloudKVPlugin.swift */,
+				2A3212CA300419CD00486C12 /* MainViewController.swift */,
+				2A3212DE300419CD00486C22 /* SceneDelegate.swift */,
+				2A3212D17FCF404D25CD4B04 /* ICloudKVPlugin.m */,
+				2A3212CA300419CD00486C02 /* RequestReviewPlugin.swift */,
+				2A3212D17FCF404D25CD4C04 /* RequestReviewPlugin.m */,
 				2A3212A5300416D400486A3D /* App.entitlements */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
@@ -275,6 +293,12 @@
 				2A3212CB300419CD00486A3D /* SharedData.swift in Sources */,
 				2A3212CC300419CD00486A3D /* WidgetBridgePlugin.swift in Sources */,
 				2A3212D07FCF404D25CD4688 /* WidgetBridgePlugin.m in Sources */,
+				2A3212CC300419CD00486B01 /* ICloudKVPlugin.swift in Sources */,
+				2A3212CC300419CD00486C11 /* MainViewController.swift in Sources */,
+				2A3212DD300419CD00486C21 /* SceneDelegate.swift in Sources */,
+				2A3212D07FCF404D25CD4B03 /* ICloudKVPlugin.m in Sources */,
+				2A3212CC300419CD00486C01 /* RequestReviewPlugin.swift in Sources */,
+				2A3212D07FCF404D25CD4C03 /* RequestReviewPlugin.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -318,17 +342,17 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				CODE_SIGN_ENTITLEMENTS = GuiaFinWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 19;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				INFOPLIST_FILE = "GuiaFinWidgetExtension-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.2.2;
+				MARKETING_VERSION = 2.0.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.scheng.guiafin.GuiaFinWidget;
@@ -355,17 +379,17 @@
 				CLANG_ENABLE_OBJC_WEAK = YES;
 				CODE_SIGN_ENTITLEMENTS = GuiaFinWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 19;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				INFOPLIST_FILE = "GuiaFinWidgetExtension-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.2.2;
+				MARKETING_VERSION = 2.0.1;
 				MTL_FAST_MATH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.scheng.guiafin.GuiaFinWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -433,7 +457,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -490,7 +514,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -507,16 +531,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 19;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = GuiaFin;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2.2;
+				MARKETING_VERSION = 2.0.1;
 				OTHER_SWIFT_FLAGS = "$(inherited) \"-D\" \"COCOAPODS\" \"-DDEBUG\"";
 				PRODUCT_BUNDLE_IDENTIFIER = com.scheng.guiafin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -532,16 +556,16 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 19;
 				INFOPLIST_FILE = App/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = GuiaFin;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.finance";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2.2;
+				MARKETING_VERSION = 2.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.scheng.guiafin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";

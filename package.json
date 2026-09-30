@@ -1,6 +1,6 @@
 {
   "name": "guiafin",
-  "version": "1.1.32",
+  "version": "1.2.5",
   "description": "Controlo inteligente de finanças pessoais",
   "author": "GuiaFin",
   "main": "main.js",
@@ -132,6 +132,7 @@
     "@capacitor/core": "^8.4.1",
     "@capacitor/filesystem": "^8.1.2",
     "@capacitor/ios": "^8.4.1",
+    "@capacitor/local-notifications": "^8.2.1",
     "@capacitor/share": "^8.0.1",
     "chart.js": "^4.5.1",
     "electron-updater": "^6.8.9"

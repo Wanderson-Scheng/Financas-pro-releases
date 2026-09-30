@@ -1,0 +1,310 @@
+=== SECTION: CSS Multi-currency dashboard ===
+  /* ── Multi-currency dashboard ── */
+  .inicio-section-title{font-size:15px;font-weight:800;color:var(--text);margin:18px 0 10px;display:flex;align-items:center;gap:8px;}
+  .inicio-section-title .inicio-icon{font-size:18px;}
+  .currency-cards-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+  .currency-card{
+    border-radius:20px;padding:18px 18px 0;position:relative;overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+    background:linear-gradient(160deg,rgba(16,185,129,.22) 0%,rgba(13,148,136,.16) 40%,rgba(6,78,59,.14) 100%);
+    box-shadow:0 4px 20px rgba(13,148,136,.08),0 1px 4px rgba(0,0,0,.06);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  }
+  .currency-card.cc-negative{
+    background:linear-gradient(160deg,rgba(220,38,38,.14) 0%,rgba(185,28,28,.10) 40%,rgba(127,29,29,.08) 100%);
+    box-shadow:0 4px 20px rgba(185,28,28,.06),0 1px 4px rgba(0,0,0,.04);
+  }
+  .currency-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+  .currency-card-flag{font-size:22px;}
+  .currency-card-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+  .currency-card-val{font-size:28px;font-weight:900;color:var(--text);font-family:var(--mono);letter-spacing:-.8px;line-height:1.15;margin-bottom:4px;}
+  .currency-card-val.hidden-val{filter:blur(10px);user-select:none;-webkit-user-select:none;}
+  .currency-card-sub{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px;display:flex;align-items:center;gap:4px;}
+  .currency-card-sub .up{color:#059669;} .currency-card-sub .down{color:#dc2626;}
+  .currency-card-chart{height:54px;width:calc(100% + 36px);margin:0 -18px;opacity:.85;}
+  .currency-card-accs{font-size:11px;color:var(--muted);margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;}
+  .currency-card-accs span{background:rgba(128,128,128,.1);border-radius:6px;padding:2px 7px;font-weight:600;}
+  .inicio-quick-actions{display:flex;gap:10px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .inicio-quick-actions::-webkit-scrollbar{display:none;}
+  .inicio-quick-btn{
+    flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:10px 16px;
+    border-radius:14px;border:1px solid var(--border);background:var(--surface);
+    font-size:12px;font-weight:700;color:var(--text);cursor:pointer;white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;transition:transform .15s;
+  }
+  .inicio-quick-btn:active{transform:scale(.96);}
+  .inicio-quick-btn .qicon{font-size:16px;}
+=== END SECTION ===
+
+=== SECTION: CSS Avatar improvement ===
+  .mobile-topbar-avatar{width:44px;height:44px;border-radius:50%;background:var(--navy3);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--teal);flex-shrink:0;overflow:hidden;background-size:cover!important;background-position:center!important;border:2.5px solid var(--teal);box-shadow:0 2px 8px rgba(0,0,0,.15);transition:transform .2s}
+  .mobile-topbar-avatar img{width:100%;height:100%;object-fit:cover;}
+=== END SECTION ===
+
+=== SECTION: CSS iPad topbar fix (@media min-width:700px) ===
+  /* These rules go inside the existing @media(min-width:700px) block */
+  .mobile-topbar{height:68px;padding:0 24px}
+  .mobile-topbar-avatar{width:50px;height:50px;font-size:23px}
+  .mobile-topbar-greet-name,.mobile-topbar-name{font-size:19px}
+  .mobile-topbar-greet-sub,.mobile-topbar-sub{font-size:13px}
+=== END SECTION ===
+
+=== SECTION: HTML tab-inicio (multi-currency dashboard tab) ===
+  <!-- ── TAB: INÍCIO (multi-currency dashboard) ── -->
+  <div id="tab-inicio" class="tab-content active">
+    <div class="saldo-card" id="saldoCardInicio">
+      <div class="saldo-card-eye" onclick="toggleSaldoVisibility()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div class="saldo-card-label">Saldo total</div>
+      <div class="saldo-card-val" id="saldoCardValInicio">€0,00</div>
+      <div class="saldo-card-change" id="saldoCardChangeInicio"></div>
+      <div class="saldo-card-chart" id="saldoCardChartInicio"></div>
+    </div>
+    <div class="mobile-accounts-strip" id="mobileAccountsStripInicio"></div>
+    <div class="inicio-section-title"><span class="inicio-icon">💱</span> Visão geral por moeda</div>
+    <div class="currency-cards-grid" id="currencyCardsGrid"></div>
+    <div class="inicio-quick-actions">
+      <div class="inicio-quick-btn" onclick="openQuickAdd()"><span class="qicon">⚡</span> Anotar gasto</div>
+      <div class="inicio-quick-btn" onclick="mobileTab('poupanca')"><span class="qicon">🏦</span> Contas</div>
+      <div class="inicio-quick-btn" onclick="mobileTab('cartao')"><span class="qicon">💳</span> Cartão</div>
+      <div class="inicio-quick-btn" onclick="mobileTab('parcelamentos')"><span class="qicon">📦</span> Parcelas</div>
+    </div>
+    <div class="inicio-section-title"><span class="inicio-icon">📊</span> Resumo do mês</div>
+    <div class="mobile-kpi-bar" id="mobileKpiBarInicio" style="display:flex">
+      <div class="mobile-kpi-col">
+        <div class="mobile-kpi-lbl" id="mkLblRecebidoI">Recebido</div>
+        <div class="mobile-kpi-val positive" id="mkRecebidoI">€0,00</div>
+      </div>
+      <div class="mobile-kpi-col">
+        <div class="mobile-kpi-lbl" id="mkLblGastosI">Gastos</div>
+        <div class="mobile-kpi-val" style="color:var(--red)" id="mkGastosI">€0,00</div>
+      </div>
+      <div class="mobile-kpi-col">
+        <div class="mobile-kpi-lbl" id="mkLblSobraI">Sobra</div>
+        <div class="mobile-kpi-val" id="mkSobraI">€0,00</div>
+      </div>
+    </div>
+  </div>
+=== END SECTION ===
+
+=== SECTION: HTML bottom nav - Início button (replaces Gastos) ===
+  <button class="mobile-nav-btn active" id="mnav-inicio" onclick="mobileTab('inicio')">
+    <svg class="nav-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>
+    <span>Início</span>
+  </button>
+=== END SECTION ===
+
+=== SECTION: JS Multi-currency helpers (CURRENCY_META, formatters, account currency) ===
+// ── MULTI-CURRENCY HELPERS ────────────────────────────────────
+const CURRENCY_META={
+  EUR:{sym:'€',flag:'🇪🇺',name:'Euro',sp:'',tho:'.',dec:','},
+  USD:{sym:'$',flag:'🇺🇸',name:'Dólar',sp:'',tho:',',dec:'.'},
+  BRL:{sym:'R$',flag:'🇧🇷',name:'Real',sp:' ',tho:'.',dec:','},
+  GBP:{sym:'£',flag:'🇬🇧',name:'Libra',sp:'',tho:',',dec:'.'},
+  MXN:{sym:'$',flag:'🇲🇽',name:'Peso',sp:'',tho:',',dec:'.'},
+};
+function _countryDefaultCurrency(){
+  const cc=getCc();
+  if(cc.sym==='€')return 'EUR';
+  if(cc.sym==='R$')return 'BRL';
+  if(cc.sym==='£')return 'GBP';
+  if(cc.sym==='$'&&cc.name==='México')return 'MXN';
+  if(cc.sym==='$')return 'USD';
+  return 'EUR';
+}
+function fmtCurrency(n,cur){
+  const num=parseFloat(n)||0;
+  const v=Math.abs(num).toFixed(2);
+  const[int='0',dec='00']=v.split('.');
+  const m=CURRENCY_META[cur]||CURRENCY_META.EUR;
+  return m.sym+m.sp+(int||'0').replace(/\B(?=(\d{3})+(?!\d))/g,m.tho)+m.dec+(dec||'00');
+}
+function _getAccountCurrency(acc){return acc.currency||_countryDefaultCurrency();}
+=== END SECTION ===
+
+=== SECTION: JS renderInicio() ===
+function renderInicio(){
+  const accs=getAccountsList();
+  // Group accounts by currency
+  const groups={};
+  accs.forEach(function(a){
+    const cur=_getAccountCurrency(a);
+    if(!groups[cur])groups[cur]={currency:cur,accounts:[],total:0};
+    groups[cur].accounts.push(a);
+    groups[cur].total+=(a.balance||0);
+  });
+  // If no accounts, add default currency with 0
+  if(!Object.keys(groups).length){
+    var def=_countryDefaultCurrency();
+    groups[def]={currency:def,accounts:[],total:0};
+  }
+  // Render currency cards
+  var grid=document.getElementById('currencyCardsGrid');
+  if(grid){
+    var keys=Object.keys(groups).sort(function(a,b){return Math.abs(groups[b].total)-Math.abs(groups[a].total);});
+    grid.innerHTML=keys.map(function(cur){
+      var g=groups[cur];
+      var m=CURRENCY_META[cur]||CURRENCY_META.EUR;
+      var isNeg=g.total<0;
+      var accNames=g.accounts.map(function(a){return '<span>'+h(a.name)+'</span>';}).join('');
+      var chartId='ccChart_'+cur;
+      return '<div class="currency-card'+(isNeg?' cc-negative':'')+'">'
+        +'<div class="currency-card-header">'
+        +'<div><div class="currency-card-label">'+m.flag+' '+m.name+' · '+cur+'</div></div>'
+        +'</div>'
+        +'<div class="currency-card-val'+((_saldoHidden)?' hidden-val':'')+'">'+fmtCurrency(g.total,cur)+'</div>'
+        +(g.accounts.length?'<div class="currency-card-accs">'+accNames+'</div>':'<div class="currency-card-accs"><span style="opacity:.5">Sem contas</span></div>')
+        +'<div class="currency-card-chart" id="'+chartId+'"></div>'
+        +'</div>';
+    }).join('');
+    // Render mini sparklines for each currency
+    keys.forEach(function(cur){
+      _renderCurrencySparkline(cur,groups[cur]);
+    });
+  }
+  // Render accounts strip on inicio
+  var strip=document.getElementById('mobileAccountsStripInicio');
+  if(strip){
+    if(!accs.length){strip.innerHTML='';} else {
+      strip.innerHTML=accs.map(function(a){
+        var cur=_getAccountCurrency(a);
+        return '<div class="mobile-acc-card'+(a.isDefault?' is-default':'')+'" onclick="mobileTab(\'poupanca\')">'
+          +'<div class="mobile-acc-icon">'+_accIcon(a.name)+'</div>'
+          +'<div class="mobile-acc-name">'+h(a.name)+'</div>'
+          +'<div class="mobile-acc-bal">'+fmtCurrency(a.balance||0,cur)+'</div>'
+          +'</div>';
+      }).join('');
+    }
+  }
+  // Render saldo card on inicio (same logic as original but targeting inicio elements)
+  _renderSaldoInicio();
+  // Render KPI summary
+  _renderKpiInicio();
+}
+=== END SECTION ===
+
+=== SECTION: JS _renderSaldoInicio() ===
+function _renderSaldoInicio(){
+  var el=document.getElementById('saldoCardInicio');if(!el)return;
+  var accs=getAccountsList();
+  var total=accs.reduce(function(s,a){return s+(a.balance||0);},0);
+  var valEl=document.getElementById('saldoCardValInicio');
+  if(valEl){valEl.textContent=fmt(total);valEl.classList.toggle('hidden-val',_saldoHidden);}
+  var pts=[];
+  for(var m=0;m<12;m++){var t=totals(m);var sal=calcSalary(m);pts.push(sal.total-t.totalExp);}
+  var balanceFull=pts[curMonth]||0;
+  var isPositive=balanceFull>=0;
+  el.classList.toggle('saldo-positivo',isPositive);
+  el.classList.toggle('saldo-negativo',!isPositive);
+  var changeEl=document.getElementById('saldoCardChangeInicio');
+  if(changeEl){
+    var cur=balanceFull;var prev=curMonth>0?pts[curMonth-1]:0;var diff=cur-prev;
+    var arrow=diff>=0?'↑':'↓';var cls=diff>=0?'up':'down';
+    changeEl.innerHTML='<span class="'+cls+'">'+arrow+' '+fmt(Math.abs(diff))+'</span> <span style="opacity:.6">este mês</span>';
+  }
+  var lineColor=isPositive?'rgba(167,243,208,.9)':'rgba(252,165,165,.9)';
+  var dotColor=isPositive?'#6ee7b7':'#fca5a5';
+  var fillTop=isPositive?'rgba(110,231,183,.35)':'rgba(252,165,165,.3)';
+  var fillBot=isPositive?'rgba(110,231,183,0)':'rgba(252,165,165,0)';
+  var chartEl=document.getElementById('saldoCardChartInicio');
+  if(chartEl){
+    var valid=pts.filter(function(_,i){return i<=curMonth;});
+    if(valid.length<2){chartEl.innerHTML='';return;}
+    var mn=Math.min.apply(null,valid);var mx=Math.max.apply(null,valid);var range=mx-mn||1;
+    var w=340;var ht=68;var pad=2;var step=w/(valid.length-1);
+    var coords=valid.map(function(v,i){return[Math.round(i*step*10)/10,Math.round((ht-pad-((v-mn)/range)*(ht-pad*2))*10)/10];});
+    var d='M'+coords[0][0]+','+coords[0][1];
+    for(var i=1;i<coords.length;i++){var cp=step*0.4;d+=' C'+(coords[i-1][0]+cp)+','+coords[i-1][1]+' '+(coords[i][0]-cp)+','+coords[i][1]+' '+coords[i][0]+','+coords[i][1];}
+    var last=coords[coords.length-1];var fillD=d+' L'+last[0]+','+ht+' L'+coords[0][0]+','+ht+' Z';
+    chartEl.innerHTML='<svg viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">'
+      +'<defs><linearGradient id="sgi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+fillTop+'"/><stop offset="100%" stop-color="'+fillBot+'"/></linearGradient></defs>'
+      +'<path d="'+fillD+'" fill="url(#sgi)"/><path d="'+d+'" stroke="'+lineColor+'" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
+      +'<circle cx="'+last[0]+'" cy="'+last[1]+'" r="4" fill="'+dotColor+'" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></svg>';
+  }
+}
+=== END SECTION ===
+
+=== SECTION: JS _renderKpiInicio() ===
+function _renderKpiInicio(){
+  var t=totals(curMonth);var sal=calcSalary(curMonth);
+  var rEl=document.getElementById('mkRecebidoI');if(rEl)rEl.textContent=fmt(sal.total);
+  var gEl=document.getElementById('mkGastosI');if(gEl)gEl.textContent=fmt(t.totalExp);
+  var sEl=document.getElementById('mkSobraI');if(sEl){
+    var sobra=sal.total-t.totalExp;sEl.textContent=fmt(sobra);
+    sEl.style.color=sobra>=0?'var(--green)':'var(--red)';
+  }
+}
+=== END SECTION ===
+
+=== SECTION: JS _renderCurrencySparkline(cur,group) ===
+function _renderCurrencySparkline(cur,group){
+  var chartEl=document.getElementById('ccChart_'+cur);if(!chartEl)return;
+  var pts=[];
+  for(var m=0;m<=curMonth;m++){
+    var monthTotal=group.total;
+    pts.push(monthTotal);
+  }
+  if(pts.length<2){chartEl.innerHTML='';return;}
+  var isPos=group.total>=0;
+  var lineColor=isPos?'rgba(167,243,208,.8)':'rgba(252,165,165,.8)';
+  var dotColor=isPos?'#6ee7b7':'#fca5a5';
+  var fillTop=isPos?'rgba(110,231,183,.25)':'rgba(252,165,165,.2)';
+  var fillBot=isPos?'rgba(110,231,183,0)':'rgba(252,165,165,0)';
+  var mn=Math.min.apply(null,pts);var mx=Math.max.apply(null,pts);var range=mx-mn||1;
+  var w=300;var ht=54;var pad=2;var step=w/(pts.length-1);
+  var coords=pts.map(function(v,i){return[Math.round(i*step*10)/10,Math.round((ht-pad-((v-mn)/range)*(ht-pad*2))*10)/10];});
+  var d='M'+coords[0][0]+','+coords[0][1];
+  for(var i=1;i<coords.length;i++){var cp=step*0.4;d+=' C'+(coords[i-1][0]+cp)+','+coords[i-1][1]+' '+(coords[i][0]-cp)+','+coords[i][1]+' '+coords[i][0]+','+coords[i][1];}
+  var last=coords[coords.length-1];var fillD=d+' L'+last[0]+','+ht+' L'+coords[0][0]+','+ht+' Z';
+  chartEl.innerHTML='<svg viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block">'
+    +'<defs><linearGradient id="ccg_'+cur+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+fillTop+'"/><stop offset="100%" stop-color="'+fillBot+'"/></linearGradient></defs>'
+    +'<path d="'+fillD+'" fill="url(#ccg_'+cur+')"/><path d="'+d+'" stroke="'+lineColor+'" stroke-width="2" stroke-linecap="round" fill="none"/>'
+    +'<circle cx="'+last[0]+'" cy="'+last[1]+'" r="3" fill="'+dotColor+'" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/></svg>';
+}
+=== END SECTION ===
+
+=== SECTION: JS mobileTab() function (handles 'inicio' tab) ===
+function mobileTab(tab){
+  document.body.classList.remove('mobile-salary-page');
+  var rc=document.getElementById('mobileReceitasCard');if(rc)rc.style.display='none';
+  const mp=document.getElementById('mobileMetaPage');if(mp)mp.style.display='none';
+  document.querySelectorAll('.tab-content').forEach(function(t){
+    t.classList.remove('active');
+    t.style.display='none';
+  });
+  document.querySelectorAll('.mobile-nav-btn').forEach(function(b){b.classList.remove('active');});
+  const navMap={inicio:'inicio',gastos:'inicio',poupanca:'contas',cartao:'cartao',parcelamentos:'parcelamentos'};
+  var navId=navMap[tab];
+  var btn=navId?document.getElementById('mnav-'+navId):null;
+  if(btn)btn.classList.add('active');
+  closeMobileSheets();
+  var target=document.getElementById('tab-'+tab);
+  if(target){target.classList.add('active');target.style.display='block';}
+  curTab=tab;
+  renderTab(tab);
+  _scrollTabTop(target);
+}
+
+/* NOTE: renderTab() must include the inicio case: */
+function renderTab(tab){
+  if(tab==='inicio')renderInicio();
+  else if(tab==='gastos')renderGastos();
+  else if(tab==='emprestimos')renderEmprestimos();
+  else if(tab==='poupanca')renderPoupanca();
+  else if(tab==='cartao')renderCartao();
+  else if(tab==='futuro')renderFuturo();
+  else if(tab==='parcelamentos')renderParcelamentos();
+  else if(tab==='anual')renderAnual();
+}
+=== END SECTION ===
+
+=== SECTION: HTML account currency selector ===
+  <div class="frow"><label>Moeda / Currency</label>
+    <select id="acNewCurrency">
+      <option value="EUR">🇪🇺 Euro · €</option>
+      <option value="USD">🇺🇸 Dollar · $</option>
+      <option value="BRL">🇧🇷 Real · R$</option>
+      <option value="GBP">🇬🇧 Pound · £</option>
+      <option value="MXN">🇲🇽 Peso · $</option>
+    </select>
+  </div>
+=== END SECTION ===

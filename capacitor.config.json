@@ -3,14 +3,21 @@
   "appName": "GuiaFin",
   "webDir": "ios_app/www",
   "server": {
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "iosScheme": "https"
   },
   "ios": {
-    "contentInset": "automatic"
+    "contentInset": "never"
   },
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 0
     }
-  }
+  },
+  "packageClassList": [
+    "BiometricAuthNative",
+    "FilesystemPlugin",
+    "LocalNotificationsPlugin",
+    "SharePlugin"
+  ]
 }

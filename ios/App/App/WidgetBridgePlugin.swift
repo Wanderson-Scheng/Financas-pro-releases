@@ -20,6 +20,31 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         let month = call.getString("month") ?? "--"
         let year = call.getInt("year") ?? Calendar.current.component(.year, from: Date())
         let currency = call.getString("currency") ?? "€"
+        let goalName = call.getString("goalName")
+        let goalIcon = call.getString("goalIcon")
+        let goalCurrent = call.getDouble("goalCurrent")
+        let goalTarget = call.getDouble("goalTarget")
+        let healthScore = call.getInt("healthScore")
+        var trend: [Double]? = nil
+        if let arr = call.getArray("trend") as? [Double] {
+            trend = arr
+        }
+        let creditPurchases = call.getDouble("creditPurchases")
+        // As etiquetas chegam como um objeto solto do JS; sem isto o widget
+        // ficava preso ao portugues enquanto a app fala tres linguas.
+        var labels: WidgetLabels? = nil
+        if let l = call.getObject("labels") {
+            labels = WidgetLabels(
+                surplus: l["surplus"] as? String,
+                deficit: l["deficit"] as? String,
+                income: l["income"] as? String,
+                fixed: l["fixed"] as? String,
+                variable: l["variable"] as? String,
+                pending: l["pending"] as? String,
+                card: l["card"] as? String,
+                spent: l["spent"] as? String
+            )
+        }
 
         let data = FinancialData(
             income: income,
@@ -31,7 +56,15 @@ public class WidgetBridgePlugin: CAPPlugin, CAPBridgedPlugin {
             month: month,
             year: year,
             currency: currency,
-            lastUpdate: Date()
+            lastUpdate: Date(),
+            goalName: goalName,
+            goalIcon: goalIcon,
+            goalCurrent: goalCurrent,
+            goalTarget: goalTarget,
+            healthScore: healthScore,
+            trend: trend,
+            creditPurchases: creditPurchases,
+            labels: labels
         )
 
         data.save()
