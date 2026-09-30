@@ -9,3 +9,19 @@ index.pretty.html
 **/.DS_Store
 .claude/
 index.dev.html
+
+# Saida do Xcode. Sao centenas de MB regenerados a cada build.
+build/
+DerivedData/
+*.xcarchive
+*.xcuserstate
+xcuserdata/
+
+# Exportacoes de dados reais. O repositorio e publico — estes ficheiros tem
+# nomes de contas, bancos e saldos de pessoas a serio e nunca devem ser
+# registados. Os ficheiros ficam no disco; so nao entram no git.
+ios_app/www/reg__*.json
+ios_app/www/t4.json
+ios_app/www/tB.json
+ios_app/www/*.agents-backup
+ios_app/www/*.git-base
