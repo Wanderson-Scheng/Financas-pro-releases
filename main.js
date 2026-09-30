@@ -98,63 +98,75 @@ function createWindow() {
 
   // ── MENU ──────────────────────────────────────────────────────
   const isMac = process.platform === 'darwin';
+  // Rótulos do menu seguem o idioma do sistema (evita idiomas misturados)
+  const _loc = (app.getLocale() || 'en').toLowerCase();
+  const M = (pt, en, es) => (_loc.startsWith('pt') ? pt : _loc.startsWith('es') ? es : en);
 
   const template = [
     ...(isMac ? [{
       label: app.name,
       submenu: [
-        { role: 'about', label: 'Sobre o GuiaFin' },
+        { role: 'about', label: M('Sobre o GuiaFin', 'About GuiaFin', 'Acerca de GuiaFin') },
         { type: 'separator' },
         ...(!isMAS ? [{
-          label: 'Verificar Atualizações...',
+          label: M('Verificar Atualizações...', 'Check for Updates...', 'Buscar Actualizaciones...'),
           click: () => autoUpdater.checkForUpdates().catch((err) => {
             log.error('Manual update check failed:', err.message);
             safeSend('update-error', { message: err.message });
           }),
         }] : []),
         { type: 'separator' },
-        { role: 'services', label: 'Serviços' },
+        { role: 'services', label: M('Serviços', 'Services', 'Servicios') },
         { type: 'separator' },
-        { role: 'hide', label: 'Ocultar GuiaFin' },
-        { role: 'hideOthers', label: 'Ocultar Outros' },
-        { role: 'unhide', label: 'Mostrar Tudo' },
+        { role: 'hide', label: M('Ocultar GuiaFin', 'Hide GuiaFin', 'Ocultar GuiaFin') },
+        { role: 'hideOthers', label: M('Ocultar Outros', 'Hide Others', 'Ocultar Otros') },
+        { role: 'unhide', label: M('Mostrar Tudo', 'Show All', 'Mostrar Todo') },
         { type: 'separator' },
-        { role: 'quit', label: 'Sair do GuiaFin' },
+        { role: 'quit', label: M('Sair do GuiaFin', 'Quit GuiaFin', 'Salir de GuiaFin') },
       ],
     }] : []),
     {
-      label: 'Editar',
+      label: M('Editar', 'Edit', 'Editar'),
       submenu: [
-        { role: 'undo', label: 'Desfazer' },
-        { role: 'redo', label: 'Refazer' },
+        { role: 'undo', label: M('Desfazer', 'Undo', 'Deshacer') },
+        { role: 'redo', label: M('Refazer', 'Redo', 'Rehacer') },
         { type: 'separator' },
-        { role: 'cut', label: 'Cortar' },
-        { role: 'copy', label: 'Copiar' },
-        { role: 'paste', label: 'Colar' },
+        { role: 'cut', label: M('Cortar', 'Cut', 'Cortar') },
+        { role: 'copy', label: M('Copiar', 'Copy', 'Copiar') },
+        { role: 'paste', label: M('Colar', 'Paste', 'Pegar') },
         ...(isMac
-          ? [{ role: 'pasteAndMatchStyle', label: 'Colar com o mesmo estilo' }, { role: 'delete', label: 'Apagar' }, { role: 'selectAll', label: 'Selecionar Tudo' }]
-          : [{ role: 'delete', label: 'Apagar' }, { type: 'separator' }, { role: 'selectAll', label: 'Selecionar Tudo' }]
+          ? [{ role: 'pasteAndMatchStyle', label: M('Colar com o mesmo estilo', 'Paste and Match Style', 'Pegar con el mismo estilo') }, { role: 'delete', label: M('Apagar', 'Delete', 'Eliminar') }, { role: 'selectAll', label: M('Selecionar Tudo', 'Select All', 'Seleccionar Todo') }]
+          : [{ role: 'delete', label: M('Apagar', 'Delete', 'Eliminar') }, { type: 'separator' }, { role: 'selectAll', label: M('Selecionar Tudo', 'Select All', 'Seleccionar Todo') }]
         ),
       ],
     },
     {
-      label: 'Janela',
+      label: M('Janela', 'Window', 'Ventana'),
       submenu: [
-        { role: 'minimize', label: 'Minimizar' },
-        { role: 'togglefullscreen', label: 'Ecrã Inteiro' },
+        {
+          label: M('Mostrar Janela Principal', 'Show Main Window', 'Mostrar Ventana Principal'),
+          accelerator: 'CmdOrCtrl+0',
+          click: () => {
+            if (BrowserWindow.getAllWindows().length === 0) { createWindow(); }
+            else if (win && !win.isDestroyed()) { win.show(); win.focus(); }
+          },
+        },
+        { type: 'separator' },
+        { role: 'minimize', label: M('Minimizar', 'Minimize', 'Minimizar') },
+        { role: 'togglefullscreen', label: M('Ecrã Inteiro', 'Full Screen', 'Pantalla Completa') },
         ...(isMac
-          ? [{ type: 'separator' }, { role: 'front', label: 'Trazer para a Frente' }]
-          : [{ role: 'close', label: 'Fechar' }]
+          ? [{ type: 'separator' }, { role: 'front', label: M('Trazer para a Frente', 'Bring All to Front', 'Traer al Frente') }]
+          : [{ role: 'close', label: M('Fechar', 'Close', 'Cerrar') }]
         ),
         { type: 'separator' },
-        { role: 'reload', label: 'Recarregar App' },
+        { role: 'reload', label: M('Recarregar App', 'Reload App', 'Recargar App') },
       ],
     },
     {
-      label: 'Ajuda',
+      label: M('Ajuda', 'Help', 'Ayuda'),
       submenu: [
         ...(!isMAS ? [{
-          label: 'Verificar Atualizações...',
+          label: M('Verificar Atualizações...', 'Check for Updates...', 'Buscar Actualizaciones...'),
           click: () => {
             safeSend('update-checking', {});
             autoUpdater.checkForUpdates().catch((err) => {
@@ -164,7 +176,7 @@ function createWindow() {
           },
         },
         { type: 'separator' }] : []),
-        { role: 'about', label: 'Sobre o GuiaFin' },
+        { role: 'about', label: M('Sobre o GuiaFin', 'About GuiaFin', 'Acerca de GuiaFin') },
       ],
     },
   ];
